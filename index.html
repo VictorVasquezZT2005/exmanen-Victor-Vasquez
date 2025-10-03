@@ -7,49 +7,94 @@
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
-            background: #f2f2f2;
+            padding: 0;
+            background: #e9f0f8;
         }
-        header {
+        nav {
             background: #1a73e8;
-            color: white;
             padding: 15px;
             text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
         }
         section {
             background: white;
             padding: 20px;
-            margin: 15px 0;
+            margin: 20px auto;
+            width: 80%;
             border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
         }
         h2 {
-            color: #333;
+            color: #1a73e8;
+        }
+        form {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        input, select, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        button {
+            background: #1a73e8;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #1558b0;
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Sistema de Auto-Lote</h1>
-        <p>Comprar, vender y alquilar vehículos</p>
-    </header>
+    <nav>
+        <a href="#ventas">Ventas</a>
+        <a href="#compras">Compras</a>
+        <a href="#alquileres">Alquileres</a>
+    </nav>
 
-    <section>
-        <h2>Ventas</h2>
-        <p>Encuentra vehículos disponibles para comprar.</p>
-        <ul>
-            <li>Sedán - Toyota Corolla 2020</li>
-            <li>Pickup - Nissan Frontier 2019</li>
-        </ul>
+    <section id="ventas">
+        <h2>Formulario de Venta</h2>
+        <form>
+            <input type="text" placeholder="Nombre del comprador" required>
+            <input type="text" placeholder="Vehículo a comprar (ej: Toyota Corolla)" required>
+            <button type="submit">Registrar Venta</button>
+        </form>
     </section>
 
-    <section>
-        <h2>Compras</h2>
-        <p>Registra los vehículos que deseas vender al auto-lote.</p>
+    <section id="compras">
+        <h2>Formulario de Compra</h2>
+        <form>
+            <input type="text" placeholder="Nombre del vendedor" required>
+            <input type="text" placeholder="Vehículo en venta (ej: Nissan Pickup)" required>
+            <button type="submit">Registrar Compra</button>
+        </form>
     </section>
 
-    <section>
-        <h2>Alquileres</h2>
-        <p>Consulta los vehículos disponibles para alquilar.</p>
+    <section id="alquileres">
+        <h2>Formulario de Alquiler</h2>
+        <form>
+            <input type="text" placeholder="Nombre del cliente" required>
+            <input type="date" placeholder="Fecha de salida" required>
+            <input type="date" placeholder="Fecha de regreso" required>
+            <select>
+                <option>Estado del vehículo</option>
+                <option>Excelente</option>
+                <option>Bueno</option>
+                <option>Regular</option>
+            </select>
+            <button type="submit">Registrar Alquiler</button>
+        </form>
     </section>
 </body>
 </html>
